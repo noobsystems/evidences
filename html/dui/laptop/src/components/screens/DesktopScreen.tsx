@@ -12,6 +12,7 @@ interface DesktopScreenProps {
     playerName: string | undefined;
     options: Options | undefined;
     switchScreen: (newScreen: ScreenType) => void;
+    isMuted: boolean;
     mute: (muted: boolean) => void;
 }
 
@@ -102,6 +103,7 @@ export default function DesktopScreen(props: DesktopScreenProps) {
         const popupApp: OpenApp = {
             id: parentApp.id + "_" + name,
             name: name,
+            position: parentApp.position,
             icon: parentApp.icon,
             content: () => content,
             minimized: false,
@@ -121,7 +123,7 @@ export default function DesktopScreen(props: DesktopScreenProps) {
     return (
         <div className="w-full h-full relative" style={{ background: `url(${backgroundImage})` }}>
             <DesktopContent playerName={props.playerName} options={props.options} openApps={openApps} openPopUp={openPopUp} openApp={handleAppOpen} onMinimize={handleMinimizeApp} focusApp={handleBringToFront} closeApp={handleAppClose} />
-            <Taskbar switchScreen={props.switchScreen} mute={props.mute} maximizeApp={handleMaximizeApp} openApps={openApps} />
+            <Taskbar switchScreen={props.switchScreen} isMuted={props.isMuted} mute={props.mute} maximizeApp={handleMaximizeApp} openApps={openApps} />
         </div>
     );
 }

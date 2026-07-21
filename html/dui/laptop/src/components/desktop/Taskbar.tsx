@@ -9,6 +9,7 @@ import useLuaCallback from "@/hooks/useLuaCallback";
 // Props parsed by the parent.
 interface TaskbarProps {
     switchScreen: (newScreen: ScreenType) => void;
+    isMuted: boolean;
     mute: (muted: boolean) => void;
     openApps: OpenApp[];
     maximizeApp: (app: OpenApp) => void;
@@ -19,7 +20,6 @@ interface TaskbarProps {
 export default function Taskbar(props: TaskbarProps) {
     const { t } = useTranslation();
     const [currentTime, setCurrentTime] = useState<Date>(new Date());
-    const [muted, setMuted] = useState<boolean>(false);
 
     // Update clock
     useEffect(() => {
@@ -46,9 +46,7 @@ export default function Taskbar(props: TaskbarProps) {
     };
 
     const handleMute = () => {
-        const isMuted = !muted;
-        setMuted(isMuted);
-        props.mute(isMuted);
+        props.mute(!props.isMuted);
     };
 
     // Format time to a specific format.
@@ -82,13 +80,14 @@ export default function Taskbar(props: TaskbarProps) {
             </button>
 
             <button onClick={handleMute} className="h-1/2 w-1/2 flex bg-none border-none mx-1 my-0 hoverable">
-                {!muted ?
-                    <svg height="100%" width="100%" fill="#ffffff" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+                {!props.isMuted
+                    ? <svg height="100%" width="100%" fill="#ffffff" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
                         <path d="M560-131v-82q90-26 145-100t55-168q0-94-55-168T560-749v-82q124 28 202 125.5T840-481q0 127-78 224.5T560-131ZM120-360v-240h160l200-200v640L280-360H120Zm440 40v-322q47 22 73.5 66t26.5 96q0 51-26.5 94.5T560-320ZM400-606l-86 86H200v80h114l86 86v-252ZM300-480Z" />
-                    </svg> :
-                    <svg height="100%" width="100%" fill="#ffffff" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+                    </svg>
+                    : <svg height="100%" width="100%" fill="#ffffff" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
                         <path d="m616-320-56-56 104-104-104-104 56-56 104 104 104-104 56 56-104 104 104 104-56 56-104-104-104 104Zm-496-40v-240h160l200-200v640L280-360H120Zm280-246-86 86H200v80h114l86 86v-252ZM300-480Z" />
-                    </svg>}
+                    </svg>
+                }
             </button>
 
             <svg className="mx-1 my-0" height="50%" width="50%" fill="#ffffff" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">

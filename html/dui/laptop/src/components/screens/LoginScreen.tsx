@@ -11,6 +11,7 @@ interface LoginScreenProps {
     playerName: string | undefined;
     canAccess: boolean;
     switchScreen: (newScreen: ScreenType) => void;
+    isMuted: boolean;
 }
 
 
@@ -25,11 +26,13 @@ export default function LoginScreen(props: LoginScreenProps) {
     useEffect(() => {
         if (password === fullPassword) {
             if (props.canAccess) {
-                setTimeout(() => {
-                    const audio = new Audio(startup);
-                    audio.volume = 0.75;
-                    audio.play();
-                }, 500);
+                if (!props.isMuted) {
+                    setTimeout(() => {
+                        const audio = new Audio(startup);
+                        audio.volume = 0.75;
+                        audio.play();
+                    }, 500);
+                }
 
                 setTimeout(() => {
                     props.switchScreen("desktop");

@@ -31,7 +31,7 @@ export default function App() {
     // switch to other screen.
     const switchScreen = (newScreen: ScreenType) => setScreen(newScreen);
 
-    // mutes/unmutes the click sounds
+    // mutes/unmutes sounds
     const mute = (muted: boolean) => setMuted(muted);
 
     useEffect(() => {
@@ -55,7 +55,7 @@ export default function App() {
                     switchScreen("screensaver");
                 }
 
-                setOptions(event.data.options)
+                setOptions(event.data.options);
             }
 
             if (event.data.action && event.data.action == "keydown") {
@@ -180,7 +180,7 @@ export default function App() {
     return <div className="w-full h-screen overflow-hidden">
         <UserCursor muted={isMuted} />
         {screen === "screensaver" && <ScreenSaverScreen switchScreen={switchScreen} />}
-        {screen === "login" && <LoginScreen playerName={playerName} canAccess={canAccess} switchScreen={switchScreen} />}
-        {screen === "desktop" && <DesktopScreen playerName={playerName} options={options} switchScreen={switchScreen} mute={mute} />}
+        {screen === "login" && <LoginScreen playerName={playerName} canAccess={canAccess} switchScreen={switchScreen} isMuted={isMuted} />}
+        {screen === "desktop" && <DesktopScreen playerName={playerName} options={options} switchScreen={switchScreen} isMuted={isMuted} mute={mute} />}
     </div>;
 }

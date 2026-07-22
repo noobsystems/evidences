@@ -3,7 +3,6 @@ import type { ScreenType } from "../App";
 import type { OpenApp } from "../screens/DesktopScreen";
 import TaskbarApps from "./TaskbarApps";
 import { useTranslation } from "../TranslationContext";
-import useLuaCallback from "@/hooks/useLuaCallback";
 
 
 // Props parsed by the parent.
@@ -34,15 +33,17 @@ export default function Taskbar(props: TaskbarProps) {
     // Return to the screen saver sceeen if the user logs out.
     const handleLogout = () => props.switchScreen("screensaver");
 
-    const { trigger: triggerUnfocus } = useLuaCallback<{ key: string }, void>({
-        name: "keydown"
-    });
-
     const handleUnfocus = () => {
         props.switchScreen("screensaver");
 
         // make the player unfocus the laptop by emulating pressing the Escape key
-        triggerUnfocus({ key: "Escape" });
+        fetch(`https://${location.host}/keydown`, {
+            method: "post",
+            headers: {
+                "Content-Type": "application/json; charset=UTF-8",
+            },
+            body: JSON.stringify({ key: "Escape" })
+        });
     };
 
     const handleMute = () => {

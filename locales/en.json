@@ -358,7 +358,7 @@
                 },
                 "no_registry_match": {
                     "header": "No match in firearms registry!",
-                    "casing_description": "This bullet casing doesn't hold a serial number that matches with a weapon in the firearms registry. However, bullet cases can still be identified by the unique microscopic toolmarks left by imperfections inside a firearm. By selecting a weapon from your inventory, you can check whether the bullet case evidence originates from the selected weapon (or at least from a weapon of the same type).",
+                    "casing_description": "This bullet casing doesn't hold a serial number that matches with a weapon in the firearms registry. However, bullet casings can still be identified by their microstamp (if available) or their unique microscopic toolmarks left by imperfections inside a firearm. By selecting a weapon from your inventory, you can check whether the bullet case evidence originates from the selected weapon (or at least from a weapon of the same type).",
                     "bullet_description": "Fired bullets can be identified by the unique microscopic markings left by imperfections inside a firearm's barrel. By selecting a weapon from your inventory, you can check wheter the bullet evidence originates from the selected weapon (or at least from a weapon of the same type).",
                     "inventory_match": {
                         "microstamp": "The ballistics evidence originates exactly from the selected weapon as the serial number was microstamped onto the piece of evidence.",

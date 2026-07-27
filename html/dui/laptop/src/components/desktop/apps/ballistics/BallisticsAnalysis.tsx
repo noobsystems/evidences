@@ -91,7 +91,14 @@ const DisplayEvidence = (props: DisplayEvidenceProps) => {
 
             const delay = !props.evidence.analysed ? 3500 : 0;
             timeoutRef.current = window.setTimeout(() => {
-                if (data || firearmRef.current) {
+                if (props.evidenceDetails.serial) {
+                    updateAnalysedState({
+                        serial: props.evidenceDetails.serial,
+                        weaponType: props.evidenceDetails.weaponType
+                    });
+                }
+
+                if (data) {
                     setState(WeaponEvidenceAnalysisState.DatabaseMatch);
                 } else {
                     if (props.evidenceDetails.type == "magazine" || props.evidenceDetails.type == "gunshot_residue") {
@@ -114,17 +121,13 @@ const DisplayEvidence = (props: DisplayEvidenceProps) => {
         name: "evidences:getCitizen"
     });
     
-    const firearmRef = useRef(firearm);
     const [firearmStatus, setFirearmStatus] = useState<StatusType>(Status.UNKNOWN);
 
     useEffect(() => {
-        firearmRef.current = firearm;
         setFirearmStatus(getStatusById(firearm?.status) || Status.UNKNOWN);
         
         if (firearm) {
-            fetchFirearmOwner({
-                identifier: firearm.identifier
-            });
+            fetchFirearmOwner({ identifier: firearm.identifier });
         } else {
             setFirearmOwner(undefined);
         }
@@ -154,7 +157,6 @@ const DisplayEvidence = (props: DisplayEvidenceProps) => {
             } else {
                 if (props.evidenceDetails.type == "magazine" || props.evidenceDetails.type == "gunshot_residue") {
                     setState(WeaponEvidenceAnalysisState.Type);
-                    updateAnalysedState({ weaponType: props.evidenceDetails.weaponType });
                 } else {
                     setState(WeaponEvidenceAnalysisState.NoDatabaseMatch);
                 }
@@ -191,34 +193,51 @@ const DisplayEvidence = (props: DisplayEvidenceProps) => {
                 return;
             }
 
-            if (props.evidenceDetails.serial && firearm.serial) {
+            if (props.evidenceDetails.serial && firearm.serial && !firearm.imperfections) {
                 // Ballistics evidence is a casing with a microstamp and it couldn't be matched against a registered firearm
+                // The selected firearm has a serial number
 
                 if (props.evidenceDetails.serial == firearm.serial) {
                     setInventoryFirearmMatch("microstamp");
-                    updateAnalysedState({ serial: props.evidenceDetails.serial });
                     return;
                 }
             }
 
-            if (props.evidenceDetails.imperfections && firearm.imperfections) {
+            if (props.evidenceDetails.serial && !firearm.serial && firearm.imperfections) {
+                // Ballistics evidence is a casing with a microstamp and it couldn't be matched against a registered firearm
+                // The selected firearm has no serial number
+
+                if (props.evidenceDetails.serial == firearm.imperfections) {
+                    setInventoryFirearmMatch("imperfections");
+                    updateAnalysedState({ weaponType: props.evidenceDetails.weaponType });
+                    return;
+                }
+            }
+
+            if (props.evidenceDetails.imperfections && (firearm.serial || firearm.imperfections)) {
                 // Ballistics evidence is a casing without microstamp or a bullet
                 // Due to their imperfections, we can check whether the evidence originated from the exact weapon
 
-                if (props.evidenceDetails.imperfections == firearm.imperfections) {
+                const firearmSerial = firearm.serial || firearm.imperfections;
+                if (props.evidenceDetails.imperfections == firearmSerial) {
                     setInventoryFirearmMatch("imperfections");
-                    updateAnalysedState({ serial: firearm.imperfections });
+                    if (firearm.serial) {
+                        updateAnalysedState({
+                            serial: props.evidenceDetails.serial,
+                            weaponType: props.evidenceDetails.weaponType
+                        });
+                    }
                     return;
                 }
             }
 
             if (props.evidenceDetails.weaponType) {
                 // Ballistics evidence is either a casing or a bullet whose imperfections didn't match the selected firearm
-                // We can only check if their orignate from a weapon of the same type
+                // We can only check if they orignate from a weapon of the same type
 
                 if (props.evidenceDetails.weaponType == firearm.label) {
                     setInventoryFirearmMatch("type");
-                    updateAnalysedState({ weaponType: firearm.label });
+                    updateAnalysedState({ weaponType: props.evidenceDetails.weaponType });
                     return;
                 }
             }

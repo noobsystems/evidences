@@ -358,7 +358,7 @@
                 },
                 "no_registry_match": {
                     "header": "Ateşli silah kaydında eşleşme bulunamadı!",
-                    "casing_description": "Bu kovan, ateşli silahlar sicilindeki bir silahla eşleşen bir seri numarası taşımıyor. Ancak kovanlar, bir silahın içindeki kusurların bıraktığı benzersiz mikroskobik alet izleri sayesinde yine de tanımlanabilir. Envanterinizden bir silah seçerek, kovan kanıtının seçilen silahtan (veya en azından aynı türden bir silahtan) gelip gelmediğini kontrol edebilirsiniz.",
+                    "casing_description": "Bu kovan, silah kaydındaki hiçbir silahla eşleşen bir seri numarasına sahip değil. Yine de kovanlar, mikro damgaları (varsa) veya bir silahın içindeki kusurların bıraktığı benzersiz mikroskobik alet izleri sayesinde tespit edilebilir. Envanterinden bir silah seçerek, kanıt olan kovanın seçtiğin silahtan (ya da en azından aynı türden bir silahtan) çıkıp çıkmadığını kontrol edebilirsin.",
                     "bullet_description": "Ateşlenmiş mermiler, bir ateşli silahın namlusunun içindeki kusurların bıraktığı benzersiz mikroskobik izler sayesinde tanımlanabilir. Envanterinizden bir silah seçerek, mermi kanıtının seçilen silahtan (veya en azından aynı türden bir silahtan) gelip gelmediğini kontrol edebilirsiniz.",
                     "inventory_match": {
                         "microstamp": "Seri numarası delil parçası üzerine mikro baskı ile işlendiği için, balistik delil kesin olarak seçilen silahtan kaynaklanmaktadır.",

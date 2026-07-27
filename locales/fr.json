@@ -358,7 +358,7 @@
                 },
                 "no_registry_match": {
                     "header": "Aucune correspondance dans le registre des armes à feu !",
-                    "casing_description": "Cette douille ne porte aucun numéro de série correspondant à une arme du registre des armes à feu. Cependant, les douilles peuvent tout de même être identifiées grâce aux empreintes microscopiques uniques laissées par les imperfections à l'intérieur d'une arme. En sélectionnant une arme de votre inventaire, vous pouvez vérifier si cette douille provient de l'arme sélectionnée (ou du moins, d'une arme du même type).",
+                    "casing_description": "Cette douille ne porte aucun numéro de série correspondant à une arme dans le registre des armes à feu. Cependant, les douilles peuvent toujours être identifiées grâce à leur micro-empreinte (si disponible) ou à leurs traces microscopiques uniques laissées par les imperfections à l'intérieur d'une arme à feu. En sélectionnant une arme dans ton inventaire, tu peux vérifier si la douille servant de preuve provient de l'arme sélectionnée (ou au moins d'une arme du même type).",
                     "bullet_description": "Les balles tirées peuvent être identifiées grâce aux empreintes microscopiques uniques laissées par les imperfections à l'intérieur du canon d'une arme à feu. En sélectionnant une arme de votre inventaire, vous pouvez vérifier si cette balle provient de l'arme sélectionnée (ou du moins, d'une arme du même type).",
                     "inventory_match": {
                         "microstamp": "La preuve balistique provient exactement de l'arme sélectionnée car le numéro de série a été micro-empreint sur la pièce à conviction.",

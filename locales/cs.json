@@ -358,7 +358,7 @@
                 },
                 "no_registry_match": {
                     "header": "Žádná shoda v registru zbraní!",
-                    "casing_description": "Tato nábojnice na sobě nemá sériové číslo, které by odpovídalo zbrani v registru zbraní. Nábojnice však lze stále identifikovat podle jedinečných mikroskopických stop, které v nich zanechávají drobné nedokonalosti uvnitř zbraně. Výběrem zbraně ze svého inventáře můžete ověřit, zda tato nábojnice pochází z vybrané zbraně (nebo alespoň ze zbraně stejného typu).",
+                    "casing_description": "Tato nábojnice nemá sériové číslo, které by odpovídalo zbrani v registru zbraní. Nábojnice však lze stále identifikovat pomocí mikroražby (pokud je k dispozici) nebo podle jejich unikátních mikroskopických stop zanechaných nedokonalostmi uvnitř zbraně. Výběrem zbraně z inventáře můžeš zkontrolovat, zda důkazní nábojnice pochází z vybrané zbraně (nebo alespoň ze zbraně stejného typu).",
                     "bullet_description": "Vystřelené kulky lze identifikovat podle jedinečných mikroskopických stop, které zanechávají nedokonalosti uvnitř hlavně zbraně. Výběrem zbraně ze svého inventáře můžete zkontrolovat, zda tato kulka jako důkaz pochází z vybrané zbraně (nebo alespoň ze zbraně stejného typu).",
                     "inventory_match": {
                         "microstamp": "Balistický důkaz pochází přesně ze zvolené zbraně, protože sériové číslo bylo na tento důkaz mikroorazítkováno.",

@@ -358,7 +358,7 @@
                 },
                 "no_registry_match": {
                     "header": "¡Sin coincidencias en el registro de armas de fuego!",
-                    "casing_description": "Este casquillo no tiene un número de serie que coincida con ningún arma del registro de armas de fuego. Sin embargo, los casquillos aún pueden identificarse por las marcas de herramientas microscópicas únicas que dejan las imperfecciones dentro de un arma. Al seleccionar un arma de tu inventario, puedes comprobar si la evidencia del casquillo proviene del arma seleccionada (o, al menos, de un arma del mismo tipo).",
+                    "casing_description": "Este casquillo no tiene un número de serie que coincida con un arma en el registro de armas de fuego. Sin embargo, los casquillos aún se pueden identificar por su microimpresión (si está disponible) o por sus marcas microscópicas únicas dejadas por las imperfecciones del interior de un arma de fuego. Al seleccionar un arma de tu inventario, puedes comprobar si la prueba del casquillo proviene del arma seleccionada (o al menos de un arma del mismo tipo).",
                     "bullet_description": "Balas disparadas pueden ser identificadas por las marcas microscópicas únicas que dejan las imperfecciones dentro del cañón de un arma de fuego. Al seleccionar un arma de tu inventario, puedes comprobar si la evidencia de la bala proviene del arma seleccionada (o, al menos, de un arma del mismo tipo).",
                     "inventory_match": {
                         "microstamp": "La prueba balística proviene exactamente del arma seleccionada, ya que el número de serie quedó micrograbado en la pieza de evidencia.",

@@ -199,7 +199,7 @@ lib.callback.register("evidences:setAnalysed", function(source, arguments)
             item.metadata.information = item.metadata.information or {}
             item.metadata.information[arguments.type] = item.metadata[arguments.type].owner -- for biometric evidences (dna, fingerprint)
 
-            local information <const> = arguments.information
+            local information <const> = arguments.information or {}
             for key, value in pairs(information) do
                 item.metadata.information[key] = value
             end

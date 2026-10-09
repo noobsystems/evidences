@@ -50,7 +50,7 @@ local function getItemsMatchingFilter(source, filter)
             local filteredContainerItems = {}
 
             for _, containerItem in pairs(containerData.items or {}) do
-                local matchesFilter, data = filter(containerItem)
+                local matchesFilter <const>, details <const> = filter(containerItem)
 
                 if matchesFilter then
                     local containerItemMetadata <const> = containerItem.metadata or {}

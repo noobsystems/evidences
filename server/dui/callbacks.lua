@@ -1,6 +1,7 @@
 local config <const> = require "config"
 local framework <const> = require "common.frameworks.framework"
 local imagePath <const> = GetConvar("inventory:imagepath", "nui://ox_inventory/web/images") .. "/%s.png"
+local createInformation <const> = require "server.evidences.evidence_information"
 
 -- https://github.com/overextended/ox_inventory/blob/6be13009eebc618b282f584782d98ff16ea2f9ed/web/src/helpers/index.ts#L140
 local function getItemImage(item)
@@ -171,7 +172,7 @@ lib.callback.register("evidences:updateAdditionalData", function(source, argumen
     if item then
         local evidenceInformation <const> = item.metadata and item.metadata.information or {}
         evidenceInformation.additionalData = arguments.additionalData
-        local description <const> = require "server.evidences.evidence_information"(evidenceInformation)
+        local description <const> = createInformation(evidenceInformation)
 
         item.metadata = item.metadata or {}
         item.metadata.information = evidenceInformation
@@ -204,7 +205,7 @@ lib.callback.register("evidences:setAnalysed", function(source, arguments)
                 item.metadata.information[key] = value
             end
 
-            item.metadata.description = require "server.evidences.evidence_information"(item.metadata.information)
+            item.metadata.description = createInformation(item.metadata.information)
 
             exports.ox_inventory:SetMetadata(arguments.inventory, arguments.slot, item.metadata)
 

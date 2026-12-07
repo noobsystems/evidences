@@ -1,5 +1,3 @@
---local main = require "server.init"
-
 local api = {}
 
 local biometricsProvider <const> = require "server.biometrics.biometrics_provider"

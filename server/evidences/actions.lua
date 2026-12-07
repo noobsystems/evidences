@@ -1,6 +1,7 @@
 local config <const> = require "config"
 local framework <const> = require "common.frameworks.framework"
 local evidenceTypes <const> = require "common.evidence_types"
+local createInformation <const> = require "server.evidences.evidence_information"
 local api <const> = require "server.evidences.api"
 local logger <const> = require "server.logger"
 
@@ -70,7 +71,7 @@ function actions.collect(source, evidenceType, owner, remove, metadata)
     end
 
     metadata = metadata or {}
-    metadata.description = require "server.evidences.evidence_information"(metadata.information or {})
+    metadata.description = createInformation(metadata.information or {})
 
     object:atItem(source, response[1].slot, metadata)
 

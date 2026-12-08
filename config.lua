@@ -219,4 +219,10 @@ config.logging = {
     txAdminUrl = "https://YOUR-IP.NET:40120/players?playerModal="
 }
 
+
+-- Static laptops are placed automatically and cannot be picked up
+config.staticLaptops = {
+    -- vector4(x, y, z, w),
+}
+
 return config

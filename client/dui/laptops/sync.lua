@@ -9,7 +9,8 @@ local sync = {
 local model <const> = `p_laptop_02_s`
 
 ---@param coords vector4[] | vector4
-local function spawnLaptops(coords)
+---@param static? boolean Decides whether the laptops can be picked up
+local function spawnLaptops(coords, static)
     coords = type(coords) == "table" and coords or { coords }
 
     for _, entry in ipairs(coords) do
@@ -18,6 +19,7 @@ local function spawnLaptops(coords)
         sync.points[entry] = lib.points.new({
             coords = entry,
             distance = 15,
+            static = static,
             onEnter = function(point)
                 if not point.entity then
                     lib.requestModel(model)
@@ -50,6 +52,7 @@ RegisterNetEvent("evidences:spawnLaptops", function(coords)
 end)
 
 spawnLaptops(lib.callback.await("evidences:getLaptops", false) or {})
+spawnLaptops(config.staticLaptops or {}, true)
 
 local function destroyLaptop(point)
     point:onExit()

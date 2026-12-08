@@ -43,8 +43,10 @@ exports.ox_target:addModel(`p_laptop_02_s`, {
         groups = config.permissions.pickup or false,
         canInteract = function(entity)
             for _, point in pairs(sync.points) do
-                if point.entity == entity then
-                    return true
+                if not point.static then
+                    if point.entity == entity then
+                        return true
+                    end
                 end
             end
 
